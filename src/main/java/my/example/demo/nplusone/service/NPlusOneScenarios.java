@@ -54,6 +54,10 @@ public class NPlusOneScenarios {
                         author,
                         publishers.get(b % publishers.size()));
                 bookRepository.save(book);
+                for (int r = 1; r <= 2; r++) {
+                    entityManager.persist(
+                            new Review("Review " + r + " for " + book.getTitle(), book));
+                }
             }
             lastSeededAuthorId = author.getId();
         }
@@ -111,7 +115,7 @@ public class NPlusOneScenarios {
 
     @Transactional
     public void scenario3_LazyOneToManyCollection_Fixed() {
-        System.out.println("\n===== Scenario 3 (Fixed): LAZY @OneToMany: select authors join books =====");
+        System.out.println("\n===== Scenario 3 (Fixed): LAZY @OneToMany: select authors join books (but anyway N publishers) =====");
         List<Author> authors = authorRepository.findAllWithBooks();
         for (Author author : authors) {
             System.out.println(author.getName() + ": " + author.getBooks().size());
@@ -139,19 +143,19 @@ public class NPlusOneScenarios {
 
     @Transactional
     public void scenario5_NestedAssociationChain() {
-        System.out.println("\n===== Scenario 5: Nested Association Chain NxM: authors -> books (N+1) -> publisher (M+1) =====");
+        System.out.println("\n===== Scenario 5: Nested Association Chain NxM: authors -> N books x M reviews  =====");
         List<Author> authors = authorRepository.findAllPlain();
         for (Author author : authors) {
-            for (Book book : author.getBooks()) {                     // level 1
-                String publisherName = book.getPublisher().getName(); // level 2
-                System.out.println(book.getTitle() + " / " + publisherName);
+            for (Book book : author.getBooks()) {           // level 1
+                int reviewCount = book.getReviews().size(); // level 2
+                System.out.println(book.getTitle() + ": " + reviewCount + " reviews");
             }
         }
     }
 
     @Transactional
     public void scenario6_CascadeDeleteOrphanRemoval(Long authorId) {
-        System.out.println("\n===== Scenario 6: Cascade Delete Orphan Removal: authors -> books (N+1) =====");
+        System.out.println("\n===== Scenario 6: Cascade Delete Orphan Removal: delete author -> delete books and reviews =====");
         Author author = authorRepository.findById(authorId).orElseThrow();
         author.getBooks().clear();
         entityManager.flush();

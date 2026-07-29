@@ -15,7 +15,7 @@ public interface AuthorRepository extends JpaRepository<Author, Long> {
     @Query("select distinct a from Author a join fetch a.books")
     List<Author> findAllWithBooks();
 
-    // scenario 10 in-memory pagination + join fetch. HHH000104 in Hibernate logs
+    // scenario 10 in-memory pagination + join fetch. HHH90003004 in Hibernate logs
     @Query("select distinct a from Author a join fetch a.books")
     List<Author> findPageWithBooksJoinFetch(Pageable pageable);
 }
