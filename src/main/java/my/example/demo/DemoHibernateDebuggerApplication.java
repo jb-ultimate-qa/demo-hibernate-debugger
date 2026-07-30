@@ -8,7 +8,10 @@ public class DemoHibernateDebuggerApplication {
 
     public static void main(String[] args) {
         SpringApplication app = new SpringApplication(DemoHibernateDebuggerApplication.class);
-        app.setAdditionalProfiles(AppProfile.N_PLUS_ONE);      // change profile to switch between runners
+
+        // change profile to switch between runners
+//        app.setAdditionalProfiles(AppProfile.N_PLUS_ONE);
+        app.setAdditionalProfiles("pg", AppProfile.QUERY_TYPE);
         app.run(args);
     }
 

@@ -1,0 +1,95 @@
+package my.example.demo.querytypes.service;
+
+import my.example.demo.querytypes.model.Doctor;
+import my.example.demo.querytypes.model.Patient;
+import my.example.demo.querytypes.model.Visit;
+import my.example.demo.querytypes.model.VisitStatus;
+import my.example.demo.querytypes.repo.DoctorRepository;
+import my.example.demo.querytypes.repo.PatientRepository;
+import my.example.demo.querytypes.repo.PatientSpecifications;
+import my.example.demo.querytypes.repo.VisitRepository;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Service
+public class RepositoryQueryService {
+
+    private final DoctorRepository doctorRepository;
+    private final PatientRepository patientRepository;
+    private final VisitRepository visitRepository;
+
+    public RepositoryQueryService(
+            DoctorRepository doctorRepository,
+            PatientRepository patientRepository,
+            VisitRepository visitRepository
+    ) {
+        this.doctorRepository = doctorRepository;
+        this.patientRepository = patientRepository;
+        this.visitRepository = visitRepository;
+    }
+
+    @Transactional(readOnly = true)
+    public List<Doctor> scenario1_derivedDoctorQuery() {
+        return doctorRepository.findBySpecializationOrderByLastName("DIAGNOSTICS");
+    }
+
+    @Transactional(readOnly = true)
+    public List<Visit> scenario2_derivedVisitQueryWithEnumAndRange() {
+        return visitRepository.findByStatusAndStartsAtBetweenOrderByStartsAt(
+                VisitStatus.SCHEDULED,
+                LocalDateTime.now().minusDays(10),
+                LocalDateTime.now().plusDays(10)
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public List<Visit> scenario3_entityGraphQuery() {
+        return visitRepository.findByPatientLastNameIgnoreCase("Johnson");
+    }
+
+    @Transactional(readOnly = true)
+    public List<Visit> scenario4_repositoryJpqlQuery() {
+        return visitRepository.findDetailedVisitsByDoctorSpecialization(
+                "DIAGNOSTICS",
+                LocalDateTime.now().minusDays(30)
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public List<Visit> scenario5_repositoryNativeQuery() {
+        return visitRepository.findUsingNativeSql("House");
+    }
+
+    @Transactional(readOnly = true)
+    public List<Doctor> scenario6_repositoryNamedQuery() {
+        return doctorRepository.findBySpecializationUsingNamedQuery("ONCOLOGY");
+    }
+
+    @Transactional(readOnly = true)
+    public List<Patient> scenario7_repositoryNamedNativeQuery() {
+        return patientRepository.findAdultsUsingNamedNativeQuery(LocalDate.now().minusYears(18));
+    }
+
+    @Transactional(readOnly = true)
+    public List<Patient> scenario8_specificationQuery() {
+        return patientRepository.findAll(
+                PatientSpecifications.lastNameContains("o")
+                        .and(PatientSpecifications.bornBefore(LocalDate.of(2000, 1, 1))),
+                Sort.by("lastName").ascending()
+        );
+    }
+
+    @Transactional
+    public int scenario9_repositoryBulkUpdateQuery() {
+        return visitRepository.bulkUpdateStatus(
+                VisitStatus.SCHEDULED,
+                VisitStatus.CANCELLED,
+                LocalDateTime.now()
+        );
+    }
+}

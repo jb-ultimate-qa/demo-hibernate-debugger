@@ -1,7 +1,8 @@
-package my.example.demo.nplusone.service;
+package my.example.demo.nplusone;
 
 import my.example.demo.AppProfile;
 import my.example.demo.nplusone.entity.LegacyRecord;
+import my.example.demo.nplusone.service.NPlusOneScenarios;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
