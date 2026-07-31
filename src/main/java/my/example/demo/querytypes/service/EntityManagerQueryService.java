@@ -4,10 +4,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Tuple;
 import jakarta.persistence.TypedQuery;
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Join;
-import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.*;
 import my.example.demo.querytypes.model.Doctor;
 import my.example.demo.querytypes.model.Patient;
 import my.example.demo.querytypes.model.Visit;
@@ -82,4 +79,44 @@ public class EntityManagerQueryService {
 
         return entityManager.createQuery(criteria).getResultList();
     }
+
+    // simple query with one condition
+    @Transactional(readOnly = true)
+    public List<Visit> scenario14_jpaCriteriaQuery2() {
+        CriteriaBuilder builder = entityManager.getCriteriaBuilder();
+        CriteriaQuery<Visit> criteria = builder.createQuery(Visit.class);
+        Root<Visit> visit = criteria.from(Visit.class);
+
+        criteria.select(visit).where(builder.like(visit.get("notes"), "%fever%"));
+
+        return entityManager.createQuery(criteria).getResultList();
+    }
+
+    // the same query with named parameter
+    @Transactional(readOnly = true)
+    public List<Visit> scenario14_jpaCriteriaQuery3() {
+        CriteriaBuilder builder = entityManager.getCriteriaBuilder();
+        CriteriaQuery<Visit> criteria = builder.createQuery(Visit.class);
+        ParameterExpression<String> p = builder.parameter(String.class, "myParam"); // parameter has name
+        Root<Visit> visit = criteria.from(Visit.class);
+
+        criteria.select(visit).where(builder.like(visit.get("notes"), p));
+
+        return entityManager.createQuery(criteria).setParameter("myParam", "%fever%").getResultList();
+    }
+
+    // the same query with unnamed parameter
+    @Transactional(readOnly = true)
+    public List<Visit> scenario14_jpaCriteriaQuery4() {
+        CriteriaBuilder builder = entityManager.getCriteriaBuilder();
+        CriteriaQuery<Visit> criteria = builder.createQuery(Visit.class);
+        ParameterExpression<String> p = builder.parameter(String.class);
+        Root<Visit> visit = criteria.from(Visit.class);
+
+        criteria.select(visit).where(builder.like(visit.get("notes"), p));
+
+        TypedQuery<Visit> typedQuery = entityManager.createQuery(criteria);
+        return typedQuery.setParameter(p, "%fever%").getResultList();
+    }
+
 }

@@ -35,6 +35,7 @@ public class RepositoryQueryService {
 
     @Transactional(readOnly = true)
     public List<Doctor> scenario1_derivedDoctorQuery() {
+        // one String parameter
         return doctorRepository.findBySpecializationOrderByLastName("DIAGNOSTICS");
     }
 

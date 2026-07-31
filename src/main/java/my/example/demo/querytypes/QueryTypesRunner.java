@@ -52,7 +52,10 @@ public class QueryTypesRunner implements CommandLineRunner {
         runScenario("11. EntityManager named native query", entityManagerQueryService::scenario11_entityManagerNamedQuery);
         runScenario("12. EntityManager native SQL", entityManagerQueryService::scenario12_entityManagerNativeQuery);
         runTupleScenario("13. EntityManager tuple projection", entityManagerQueryService::scenario13_entityManagerTupleProjection);
-        runScenario("14. JPA Criteria API", entityManagerQueryService::scenario14_jpaCriteriaQuery);
+        runScenario("14. JPA Criteria API - 3 params", entityManagerQueryService::scenario14_jpaCriteriaQuery);
+        runScenario("14. JPA Criteria API - 1 param with inline value", entityManagerQueryService::scenario14_jpaCriteriaQuery2);
+        runScenario("14. JPA Criteria API - 1 named param", entityManagerQueryService::scenario14_jpaCriteriaQuery3);
+        runScenario("14. JPA Criteria API - 1 unnamed param", entityManagerQueryService::scenario14_jpaCriteriaQuery4);
 
         runScenario("15. Hibernate SelectionQuery", hibernateQueryService::scenario15_hibernateSelectionQuery);
         runUpdateScenario("16. Hibernate MutationQuery", hibernateQueryService::scenario16_hibernateMutationQuery);
