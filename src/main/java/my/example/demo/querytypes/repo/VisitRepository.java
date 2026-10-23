@@ -13,6 +13,11 @@ import java.util.List;
 
 public interface VisitRepository extends JpaRepository<Visit, Long> {
 
+
+    List<Visit> findByStatus(VisitStatus visitStatus);
+
+    List<Visit> findByStartsAt(LocalDateTime localDateTime);
+
     List<Visit> findByStatusAndStartsAtBetweenOrderByStartsAt(VisitStatus status, LocalDateTime from, LocalDateTime to);
 
     @EntityGraph(attributePaths = {"doctor", "patient"})

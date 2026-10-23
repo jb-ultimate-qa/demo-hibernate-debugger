@@ -40,12 +40,16 @@ public class QueryTypesRunner implements CommandLineRunner {
 
         runScenario("1. Spring Data derived query with String parameter", repositoryQueryService::scenario1_derivedDoctorQuery);
         runScenario("2. Spring Data derived query with enum and date range", repositoryQueryService::scenario2_derivedVisitQueryWithEnumAndRange);
+        runScenario("2. Spring Data derived query with enum and date range", repositoryQueryService::scenario2_derivedVisitQueryWithEnum);
+        runScenario("2. Spring Data derived query with enum and date range", repositoryQueryService::scenario2_derivedVisitQueryWithDate);
         runScenario("3. Spring Data EntityGraph query", repositoryQueryService::scenario3_entityGraphQuery);
         runScenario("4. Spring Data @Query + named @Param", repositoryQueryService::scenario4_repositoryJpqlQuery);
         runScenario("5. Spring Data native query: @Query(nativeQuery = true)", repositoryQueryService::scenario5_repositoryNativeQuery);
         runScenario("6. Spring Data named JPQL query: @NamedQuery + @Query(name = '')", repositoryQueryService::scenario6_repositoryNamedQuery);
         runScenario("7. Spring Data named native query: @NamedNativeQuery + @Query(name = '', nativeQuery = true)", repositoryQueryService::scenario7_repositoryNamedNativeQuery);
         runScenario("8. Spring Data Specification", repositoryQueryService::scenario8_specificationQuery);
+        runScenario("8. Spring Data Specification", repositoryQueryService::scenario8_specificationQuery1);
+        runScenario("8. Spring Data Specification", repositoryQueryService::scenario8_specificationQuery2);
         runUpdateScenario("9. Spring Data bulk update", repositoryQueryService::scenario9_repositoryBulkUpdateQuery);
 
         runScenario("10. EntityManager JPQL with positional parameter", entityManagerQueryService::scenario10_entityManagerJpqlPositionalParameter);

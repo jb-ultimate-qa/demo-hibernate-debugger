@@ -49,6 +49,20 @@ public class RepositoryQueryService {
     }
 
     @Transactional(readOnly = true)
+    public List<Visit> scenario2_derivedVisitQueryWithEnum() {
+        return visitRepository.findByStatus(
+                VisitStatus.SCHEDULED
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public List<Visit> scenario2_derivedVisitQueryWithDate() {
+        return visitRepository.findByStartsAt(
+                LocalDateTime.now().minusDays(10)
+        );
+    }
+
+    @Transactional(readOnly = true)
     public List<Visit> scenario3_entityGraphQuery() {
         return visitRepository.findByPatientLastNameIgnoreCase("Johnson");
     }
@@ -81,6 +95,24 @@ public class RepositoryQueryService {
         return patientRepository.findAll(
                 PatientSpecifications.lastNameContains("o")
                         .and(PatientSpecifications.bornBefore(LocalDate.of(2000, 1, 1))),
+                Sort.by("lastName").ascending()
+        );
+    }
+
+    // only one condition
+    @Transactional(readOnly = true)
+    public List<Patient> scenario8_specificationQuery1() {
+        return patientRepository.findAll(
+                PatientSpecifications.lastNameContains("o"),
+                Sort.by("lastName").ascending()
+        );
+    }
+
+    // only one condition
+    @Transactional(readOnly = true)
+    public List<Patient> scenario8_specificationQuery2() {
+        return patientRepository.findAll(
+                PatientSpecifications.bornBefore(LocalDate.of(2000, 1, 1)),
                 Sort.by("lastName").ascending()
         );
     }
