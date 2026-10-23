@@ -28,13 +28,13 @@ public interface VisitRepository extends JpaRepository<Visit, Long> {
             from Visit v
             join fetch v.doctor d
             join fetch v.patient p
-            where d.specialization = :specialization
-              and v.startsAt >= :from
+            where d.specialization = :specialization_named
+              and v.startsAt >= :from_named
             order by v.startsAt
             """)
     List<Visit> findDetailedVisitsByDoctorSpecialization(
-            @Param("specialization") String specialization,
-            @Param("from") LocalDateTime from
+            @Param("specialization_named") String specialization,
+            @Param("from_named") LocalDateTime from
     );
 
     @Query(value = """

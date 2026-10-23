@@ -16,7 +16,7 @@ import java.util.List;
 @Table(name = "doctors")
 @NamedQuery(
         name = "Doctor.findBySpecializationNamed",
-        query = "select d from Doctor d where d.specialization = :specialization order by d.lastName"
+        query = "select d from Doctor d where d.specialization = :specialization_named order by d.lastName"
 )
 public class Doctor {
 

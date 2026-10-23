@@ -40,6 +40,13 @@ public class RepositoryQueryService {
     }
 
     @Transactional(readOnly = true)
+    public List<Doctor> scenario1_derivedDoctorQuery_unsupportedParameter() {
+        // one List parameter
+        List<Visit> byStatus = visitRepository.findByStatus(VisitStatus.CANCELLED);
+        return doctorRepository.findByVisitIn(byStatus);
+    }
+
+    @Transactional(readOnly = true)
     public List<Visit> scenario2_derivedVisitQueryWithEnumAndRange() {
         return visitRepository.findByStatusAndStartsAtBetweenOrderByStartsAt(
                 VisitStatus.SCHEDULED,
