@@ -40,8 +40,15 @@ public class RepositoryQueryService {
     }
 
     @Transactional(readOnly = true)
-    public List<Doctor> scenario1_derivedDoctorQuery_unsupportedParameter() {
+    public List<Doctor> scenario1_derivedDoctorQuery_ListParameter() {
         // one List parameter
+        List<Visit> byStatus = visitRepository.findByStatus(VisitStatus.SCHEDULED);
+        return doctorRepository.findByVisitIn(byStatus);
+    }
+
+    @Transactional(readOnly = true)
+    public List<Doctor> scenario1_derivedDoctorQuery_EmptyListParameter() {
+        // one List parameter, but the list is empty
         List<Visit> byStatus = visitRepository.findByStatus(VisitStatus.CANCELLED);
         return doctorRepository.findByVisitIn(byStatus);
     }

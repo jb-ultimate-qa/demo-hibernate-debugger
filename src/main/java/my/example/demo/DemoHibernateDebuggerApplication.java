@@ -11,7 +11,8 @@ public class DemoHibernateDebuggerApplication {
 
         // change profile to switch between runners
 //        app.setAdditionalProfiles(AppProfile.N_PLUS_ONE);
-        app.setAdditionalProfiles("pg", AppProfile.QUERY_TYPE);
+//        app.setAdditionalProfiles(AppProfile.QUERY_TYPE);
+//        app.setAdditionalProfiles(AppProfile.POSTGRES, AppProfile.QUERY_TYPE);
         app.run(args);
     }
 

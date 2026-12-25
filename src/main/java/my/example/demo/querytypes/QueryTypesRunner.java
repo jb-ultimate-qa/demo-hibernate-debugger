@@ -39,7 +39,8 @@ public class QueryTypesRunner implements CommandLineRunner {
         testDataService.createTestData();
 
         runScenario("1a. Spring Data derived query with String parameter", repositoryQueryService::scenario1_derivedDoctorQuery);
-        runScenario("1b. Spring Data derived query with List parameter", repositoryQueryService::scenario1_derivedDoctorQuery_unsupportedParameter);
+        runScenario("1b. Spring Data derived query with List parameter", repositoryQueryService::scenario1_derivedDoctorQuery_ListParameter);
+        runScenario("1c. Spring Data derived query with empty List parameter", repositoryQueryService::scenario1_derivedDoctorQuery_EmptyListParameter);
         runScenario("2a. Spring Data derived query with enum and date range", repositoryQueryService::scenario2_derivedVisitQueryWithEnumAndRange);
         runScenario("2b. Spring Data derived query with enum and date range", repositoryQueryService::scenario2_derivedVisitQueryWithEnum);
         runScenario("2c. Spring Data derived query with enum and date range", repositoryQueryService::scenario2_derivedVisitQueryWithDate);
