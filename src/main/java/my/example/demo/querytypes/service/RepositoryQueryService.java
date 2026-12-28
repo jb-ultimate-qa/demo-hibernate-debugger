@@ -62,8 +62,8 @@ public class RepositoryQueryService {
     public List<Visit> scenario2_derivedVisitQueryWithEnumAndRange() {
         return visitRepository.findByStatusAndStartsAtBetweenOrderByStartsAt(
                 VisitStatus.SCHEDULED,
-                LocalDateTime.now().minusDays(10),
-                LocalDateTime.now().plusDays(10)
+                LocalDateTime.of(2026, 1, 5, 10, 0),
+                LocalDateTime.of(2026, 1, 25, 10, 0)
         );
     }
 
@@ -77,7 +77,7 @@ public class RepositoryQueryService {
     @Transactional(readOnly = true)
     public List<Visit> scenario2_derivedVisitQueryWithDate() {
         return visitRepository.findByStartsAt(
-                LocalDateTime.now().minusDays(10)
+                LocalDateTime.of(2026, 1, 5, 10, 0)
         );
     }
 
@@ -90,7 +90,7 @@ public class RepositoryQueryService {
     public List<Visit> scenario4_repositoryJpqlQuery() {
         return visitRepository.findDetailedVisitsByDoctorSpecialization(
                 "DIAGNOSTICS",
-                LocalDateTime.now().minusDays(30)
+                LocalDateTime.of(2025, 12, 16, 10, 0)
         );
     }
 
@@ -101,12 +101,12 @@ public class RepositoryQueryService {
 
     @Transactional(readOnly = true)
     public List<Doctor> scenario6_repositoryNamedQuery() {
-        return doctorRepository.findBySpecializationUsingNamedQuery("ONCOLOGY");
+        return doctorRepository.findBySpecializationUsingNamedQuery("DERMATOLOGY");
     }
 
     @Transactional(readOnly = true)
     public List<Patient> scenario7_repositoryNamedNativeQuery() {
-        return patientRepository.findAdultsUsingNamedNativeQuery(LocalDate.now().minusYears(18));
+        return patientRepository.findAdultsUsingNamedNativeQuery(LocalDate.of(2008, 1, 15));
     }
 
     @Transactional(readOnly = true)
@@ -141,7 +141,7 @@ public class RepositoryQueryService {
         return visitRepository.bulkUpdateStatus(
                 VisitStatus.SCHEDULED,
                 VisitStatus.CANCELLED,
-                LocalDateTime.now()
+                LocalDateTime.of(2026, 1, 15, 10, 0)
         );
     }
 }

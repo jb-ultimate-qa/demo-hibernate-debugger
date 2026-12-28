@@ -36,7 +36,7 @@ public class EntityManagerQueryService {
     @Transactional(readOnly = true)
     public List<Patient> scenario11_entityManagerNamedQuery() {
         return entityManager.createNamedQuery("Patient.findAdultsNative", Patient.class)
-                .setParameter("latestBirthDate", java.time.LocalDate.now().minusYears(18))
+                .setParameter("latestBirthDate", java.time.LocalDate.of(2008, 1, 15))
                 .getResultList();
     }
 
@@ -47,7 +47,7 @@ public class EntityManagerQueryService {
                 where starts_at >= :fromDate
                 order by starts_at
                 """, Visit.class)
-                .setParameter("fromDate", LocalDateTime.now().minusDays(3))
+                .setParameter("fromDate", LocalDateTime.of(2026, 1, 12, 10, 0))
                 .getResultList();
     }
 
@@ -73,7 +73,7 @@ public class EntityManagerQueryService {
         criteria.select(visit)
                 .where(
                         builder.equal(doctor.get("specialization"), "ENDOCRINOLOGY"),
-                        builder.greaterThan(visit.get("startsAt"), LocalDateTime.now())
+                        builder.greaterThan(visit.get("startsAt"), LocalDateTime.of(2026, 1, 15, 10, 0))
                 )
                 .orderBy(builder.asc(visit.get("startsAt")));
 

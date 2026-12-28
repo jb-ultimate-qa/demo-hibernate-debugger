@@ -56,7 +56,7 @@ public class HibernateQueryService {
                 where v.starts_at < :before
                 order by v.starts_at
                 """, Visit.class);
-        query.setParameter("before", LocalDateTime.now().plusDays(2));
+        query.setParameter("before", LocalDateTime.of(2026, 1, 17, 10, 0));
         return query.getResultList();
     }
 

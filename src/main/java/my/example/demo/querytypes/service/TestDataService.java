@@ -33,7 +33,7 @@ public class TestDataService {
     @Transactional
     public void createTestData() {
         Doctor house = doctorRepository.save(new Doctor("Gregory", "House", "DIAGNOSTICS"));
-        Doctor wilson = doctorRepository.save(new Doctor("James", "Wilson", "ONCOLOGY"));
+        Doctor wilson = doctorRepository.save(new Doctor("James", "Wilson", "DERMATOLOGY"));
         Doctor cuddy = doctorRepository.save(new Doctor("Lisa", "Cuddy", "ENDOCRINOLOGY"));
 
         Patient alice = patientRepository.save(new Patient(
@@ -47,19 +47,19 @@ public class TestDataService {
         ));
 
         visitRepository.save(new Visit(
-                house, alice, LocalDateTime.now().minusDays(4),
+                house, alice, LocalDateTime.of(2026, 1, 11, 10, 0),
                 VisitStatus.SCHEDULED, "Recurring fever"
         ));
         visitRepository.save(new Visit(
-                wilson, clara, LocalDateTime.now().minusDays(2),
-                VisitStatus.COMPLETED, "Routine oncology follow-up"
+                wilson, clara, LocalDateTime.of(2026, 1, 13, 10, 0),
+                VisitStatus.COMPLETED, "Routine skin check"
         ));
         visitRepository.save(new Visit(
-                cuddy, bob, LocalDateTime.now().plusDays(1),
+                cuddy, bob, LocalDateTime.of(2026, 1, 16, 10, 0),
                 VisitStatus.SCHEDULED, "Hormone panel review"
         ));
         visitRepository.save(new Visit(
-                house, clara, LocalDateTime.now().plusDays(3),
+                house, clara, LocalDateTime.of(2026, 1, 18, 10, 0),
                 VisitStatus.SCHEDULED, "Unexplained fatigue"
         ));
     }
