@@ -1,9 +1,6 @@
 package my.example.demo.querytypes;
 
-import jakarta.persistence.Tuple;
 import my.example.demo.AppProfile;
-import my.example.demo.querytypes.service.EntityManagerQueryService;
-import my.example.demo.querytypes.service.HibernateQueryService;
 import my.example.demo.querytypes.service.RepositoryQueryService;
 import my.example.demo.querytypes.service.TestDataService;
 import org.springframework.boot.CommandLineRunner;
@@ -15,11 +12,11 @@ import java.util.function.Supplier;
 
 @Component
 @Profile(AppProfile.SIMPLE)
-public class SimpleRunner implements CommandLineRunner {
+public class SimpleQueryRunner implements CommandLineRunner {
 
     private final TestDataService testDataService;
     private final RepositoryQueryService repositoryQueryService;
-    public SimpleRunner(
+    public SimpleQueryRunner(
             TestDataService testDataService,
             RepositoryQueryService repositoryQueryService
     ) {
