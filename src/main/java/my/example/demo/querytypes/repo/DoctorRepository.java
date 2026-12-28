@@ -10,6 +10,8 @@ import java.util.List;
 
 public interface DoctorRepository extends JpaRepository<Doctor, Long> {
 
+    List<Doctor> findByLastNameNotNull();
+
     List<Doctor> findBySpecializationOrderByLastName(String specialization);
 
     @Query(name = "Doctor.findBySpecializationNamed")

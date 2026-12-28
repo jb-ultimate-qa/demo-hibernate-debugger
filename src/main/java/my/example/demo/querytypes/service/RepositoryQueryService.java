@@ -34,6 +34,11 @@ public class RepositoryQueryService {
     }
 
     @Transactional(readOnly = true)
+    public List<Doctor> scenario0_derivedDoctorQuery_NoParams() {
+        return doctorRepository.findByLastNameNotNull();
+    }
+
+    @Transactional(readOnly = true)
     public List<Doctor> scenario1_derivedDoctorQuery() {
         // one String parameter
         return doctorRepository.findBySpecializationOrderByLastName("DIAGNOSTICS");
